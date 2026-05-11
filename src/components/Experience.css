@@ -1,0 +1,132 @@
+.experience { background: var(--bg); }
+
+.exp__layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 0;
+}
+
+/* ─── Company Tabs ───────────────────────────────────────── */
+.exp__companies {
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+.exp__company-btn {
+  position: relative;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 14px 20px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text2);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+  border-bottom: 1px solid var(--line);
+}
+.exp__company-btn:hover { color: var(--text); background: var(--bg2); }
+.exp__company-btn--active { color: var(--accent); background: var(--bg2); }
+.exp__company-indicator {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+}
+
+/* ─── Detail Pane ────────────────────────────────────────── */
+.exp__detail {
+  padding: 0 40px;
+  animation: fadeUp 0.4s var(--ease-out-expo) both;
+}
+
+.exp__header { margin-bottom: 28px; }
+.exp__role {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.exp__company-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.exp__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.exp__sep { color: var(--line); }
+
+/* ─── Bullets ────────────────────────────────────────────── */
+.exp__bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+.exp__bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--text2);
+  line-height: 1.6;
+  animation: slideRight 0.4s var(--ease-out-expo) both;
+}
+.exp__bullet-arrow { color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+
+/* ─── Tech Tags ──────────────────────────────────────────── */
+.exp__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.exp__tech-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--teal);
+  background: rgba(58, 240, 200, 0.08);
+  border: 1px solid rgba(58, 240, 200, 0.2);
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+
+/* ─── Mobile ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .exp__layout {
+    grid-template-columns: 1fr;
+  }
+  .exp__companies {
+    flex-direction: row;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 32px;
+  }
+  .exp__companies::-webkit-scrollbar { display: none; }
+  .exp__company-btn {
+    white-space: nowrap;
+    border-bottom: none;
+    border-right: 1px solid var(--line);
+  }
+  .exp__company-indicator {
+    right: 0;
+    left: 0;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    height: 2px;
+  }
+  .exp__detail { padding: 0; }
+}

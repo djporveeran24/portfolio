@@ -1,0 +1,117 @@
+.projects { background: var(--bg2); }
+
+/* ─── Filters ────────────────────────────────────────────── */
+.projects__filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.projects__filter {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.04em;
+}
+.projects__filter:hover { border-color: var(--subtle); color: var(--text); }
+.projects__filter--active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ─── Grid ───────────────────────────────────────────────── */
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+  margin-bottom: 48px;
+}
+
+/* ─── Card ───────────────────────────────────────────────── */
+.project-card {
+  background: var(--bg3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+  animation: fadeUp 0.5s var(--ease-out-expo) both;
+  cursor: default;
+}
+.project-card:hover {
+  border-color: color-mix(in srgb, var(--card-color) 50%, transparent);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+}
+.project-card--featured {
+  border-color: color-mix(in srgb, var(--card-color) 25%, var(--line));
+}
+
+.project-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+.project-card__actions {
+  display: flex;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.project-card:hover .project-card__actions { opacity: 1; }
+.project-card__action {
+  color: var(--text2);
+  transition: color 0.2s;
+  display: flex;
+}
+.project-card__action:hover { color: var(--card-color); }
+
+.project-card__body { flex: 1; margin-bottom: 24px; }
+.project-card__cat {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--card-color);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 10px;
+}
+.project-card__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+.project-card__desc {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.project-card__tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--subtle);
+  background: var(--line);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+/* ─── CTA ───────────────────────────────────────────────── */
+.projects__cta { text-align: center; }

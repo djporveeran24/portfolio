@@ -1,0 +1,85 @@
+.skills { background: var(--bg); }
+
+/* ─── Tabs ───────────────────────────────────────────────── */
+.skills__tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.skills__tab {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 10px 22px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.skills__tab:hover { border-color: var(--subtle); color: var(--text); }
+.skills__tab--active {
+  background: var(--tab-color);
+  border-color: var(--tab-color);
+  color: #fff;
+  font-weight: 500;
+  box-shadow: 0 4px 20px color-mix(in srgb, var(--tab-color) 40%, transparent);
+}
+
+/* ─── Grid ───────────────────────────────────────────────── */
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+/* ─── Skill Item ─────────────────────────────────────────── */
+.skills__item {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 20px 24px;
+  animation: fadeUp 0.5s var(--ease-out-expo) both;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.skills__item:hover {
+  border-color: color-mix(in srgb, var(--bar-color) 50%, transparent);
+  box-shadow: 0 4px 24px color-mix(in srgb, var(--bar-color) 10%, transparent);
+}
+
+.skills__item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.skills__item-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.skills__item-pct {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--bar-color);
+}
+
+.skills__bar-track {
+  height: 4px;
+  background: var(--line);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.skills__bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--bar-color);
+  transform-origin: left;
+  animation: barGrow 0.8s var(--ease-out-expo) both;
+  animation-delay: inherit;
+}
+@keyframes barGrow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
